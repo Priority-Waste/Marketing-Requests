@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priority Waste — Marketing Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFC20E;
+    --black: #000000;
+    --dark-gray: #333333;
+    --mid-gray: #555;
+    --light-gray: #F4F4F4;
+    --white: #FFFFFF;
+    --yellow-dim: rgba(255,194,14,0.10);
+    --panel: #0d0d0d;
+    --border: #1e1e1e;
+    --border2: #2a2a2a;
+    --red: #E74C3C;
+    --green: #2ECC71;
+    --blue: #3498DB;
+    --orange: #E67E22;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ══ LOGIN SCREEN ══════════════════════════════════ */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--black);
+  }
+
+  .login-box {
+    background: var(--panel);
+    border: 1px solid var(--border2);
+    border-top: 3px solid var(--yellow);
+    border-radius: 6px;
+    padding: 40px 40px 36px;
+    width: min(380px, 92vw);
+    text-align: center;
+  }
+
+  .login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .login-bar { width: 4px; height: 38px; background: var(--yellow); }
+
+  .login-logo-text h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-align: left;
+    line-height: 1;
+  }
+
+  .login-logo-text p {
+    font-size: 10px;
+    color: #555;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 2px;
+  }
+
+  .login-box h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .login-box p {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 24px;
+  }
+
+  .login-field {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .login-field input {
+    width: 100%;
+    background: #111;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.15s;
+    text-align: center;
+    letter-spacing: 0.2em;
+  }
+
+  .login-field input:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(255,194,14,0.1);
+  }
+
+  .btn-login {
+    width: 100%;
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    border-radius: 4px;
+    padding: 13px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity 0.15s;
+  }
+
+  .btn-login:hover { opacity: 0.9; }
+
+  .login-error {
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 10px;
+    display: none;
+  }
+
+  /* ══ APP SHELL ══════════════════════════════════════ */
+  #app { display: none; }
+
+  header {
+    background: var(--black);
+    border-bottom: 3px solid var(--yellow);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-accent { width: 5px; height: 40px; background: var(--yellow); }
+  .brand-text h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1;
+  }
+  .brand-text p { font-size: 10px; color: #555; text-transform: uppercase; letter-spacing: 0.12em; margin-top: 2px; }
+
+  .header-right { display: flex; align-items: center; gap: 10px; }
+
+  .sync-btn {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: #888;
+    border-radius: 4px;
+    padding: 7px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sync-btn:hover { border-color: var(--yellow); color: var(--yellow); }
+  .sync-btn.spinning svg { animation: spin 1s linear infinite; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .last-sync { font-size: 11px; color: #444; }
+
+  .logout-btn {
+    background: transparent;
+    border: 1px solid #2a2a2a;
+    color: #555;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .logout-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* ══ STATS BAR ════════════════════════════════════ */
+  .stats-row {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+
+  .stat-card {
+    flex: 1;
+    padding: 14px 16px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat-card:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .stat-lbl {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #555;
+    margin-top: 3px;
+  }
+
+  .stat-card.total .stat-num { color: var(--white); }
+  .stat-card.pending .stat-num { color: var(--orange); }
+  .stat-card.inprog .stat-num { color: var(--blue); }
+  .stat-card.done .stat-num { color: var(--green); }
+  .stat-card.urgent .stat-num { color: var(--red); }
+
+  /* ══ CONTROLS ════════════════════════════════════ */
+  .controls {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    background: #080808;
+  }
+
+  .search-wrap { flex: 1; min-width: 160px; position: relative; }
+
+  .search-wrap input {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 8px 12px 8px 34px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus { border-color: var(--yellow); }
+  .search-wrap input::placeholder { color: #444; }
+
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px; height: 14px;
+    stroke: #444;
+    stroke-width: 2;
+    fill: none;
+  }
+
+  select.ctrl {
+    background: var(--panel);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 8px 10px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  select.ctrl:focus { border-color: var(--yellow); }
+  select.ctrl option { background: #111; }
+
+  .btn-new {
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: opacity 0.15s;
+  }
+  .btn-new:hover { opacity: 0.9; }
+
+  /* ══ TABLE ═══════════════════════════════════════ */
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    table-layout: fixed;
+  }
+
+  thead th {
+    background: #080808;
+    padding: 10px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #555;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    position: sticky;
+    top: 68px;
+  }
+
+  thead th:hover { color: var(--yellow); }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.1s;
+  }
+  tbody tr:hover { background: #0d0d0d; }
+  tbody tr.selected { background: rgba(255,194,14,0.04); }
+
+  td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #ccc;
+  }
+
+  td.wrap { white-space: normal; word-break: break-word; line-height: 1.4; }
+
+  /* badges */
+  .badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .s-pending    { background: rgba(230,126,34,0.12); color: var(--orange); border: 1px solid rgba(230,126,34,0.3); }
+  .s-inprogress { background: rgba(52,152,219,0.12); color: var(--blue);   border: 1px solid rgba(52,152,219,0.3); }
+  .s-review     { background: rgba(155,89,182,0.12); color: #9B59B6;       border: 1px solid rgba(155,89,182,0.3); }
+  .s-completed  { background: rgba(46,204,113,0.10); color: var(--green);  border: 1px solid rgba(46,204,113,0.3); }
+
+  .p-urgent { background: rgba(231,76,60,0.12); color: var(--red);     border: 1px solid rgba(231,76,60,0.3); }
+  .p-high   { background: rgba(230,126,34,0.12); color: var(--orange); border: 1px solid rgba(230,126,34,0.3); }
+  .p-normal { background: rgba(52,152,219,0.10); color: var(--blue);   border: 1px solid rgba(52,152,219,0.3); }
+  .p-low    { background: rgba(46,204,113,0.10); color: var(--green);  border: 1px solid rgba(46,204,113,0.3); }
+
+  .type-chip {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 7px;
+    border-radius: 2px;
+    background: #1a1a1a;
+    color: #666;
+    border: 1px solid #2a2a2a;
+  }
+
+  .av {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,194,14,0.12);
+    color: var(--yellow);
+    font-size: 9px;
+    font-weight: 700;
+    margin-right: 5px;
+  }
+
+  .overdue-flag { color: var(--red); font-size: 10px; }
+
+  .empty-state {
+    padding: 60px 24px;
+    text-align: center;
+    color: #333;
+    font-size: 14px;
+  }
+
+  .empty-state svg { width: 32px; height: 32px; stroke: #2a2a2a; fill: none; margin-bottom: 12px; }
+
+  /* ══ MODAL ═══════════════════════════════════════ */
+  #modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+  }
+
+  #modal-overlay.show { display: flex; }
+
+  .modal {
+    background: #0d0d0d;
+    border: 1px solid var(--border2);
+    border-top: 3px solid var(--yellow);
+    border-radius: 6px;
+    width: min(580px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px 28px 24px;
+    position: relative;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--yellow);
+  }
+
+  .close-btn {
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .close-btn:hover { color: var(--white); }
+
+  .modal label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #555;
+    margin-bottom: 5px;
+  }
+
+  .modal input, .modal select, .modal textarea {
+    width: 100%;
+    background: #111;
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 9px 12px;
+    outline: none;
+    margin-bottom: 14px;
+    transition: border-color 0.15s;
+  }
+
+  .modal input:focus, .modal select:focus, .modal textarea:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 2px rgba(255,194,14,0.1);
+  }
+
+  .modal select option { background: #111; }
+  .modal textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+  .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .btn-delete {
+    background: transparent;
+    border: 1px solid rgba(231,76,60,0.3);
+    color: var(--red);
+    border-radius: 4px;
+    padding: 9px 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    margin-right: auto;
+    transition: all 0.15s;
+  }
+  .btn-delete:hover { background: rgba(231,76,60,0.1); }
+
+  .btn-cancel {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: #888;
+    border-radius: 4px;
+    padding: 9px 18px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+
+  .btn-save {
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    border-radius: 4px;
+    padding: 9px 22px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-save:hover { opacity: 0.9; }
+  .btn-save:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ══ TOAST ═══════════════════════════════════════ */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 12px 18px;
+    font-size: 12px;
+    color: var(--white);
+    display: none;
+    z-index: 99999;
+    max-width: 300px;
+  }
+  #toast.show { display: block; }
+  #toast.success { border-color: var(--yellow); }
+  #toast.error   { border-color: var(--red); }
+
+  /* ══ RESPONSIVE ══════════════════════════════════ */
+  @media (max-width: 700px) {
+    header { padding: 12px 14px; }
+    .stats-row { overflow-x: auto; }
+    .stat-card { min-width: 80px; }
+    .modal-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LOGIN ══════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-bar"></div>
+      <div class="login-logo-text">
+        <h1>Priority Waste</h1>
+        <p>Marketing Department</p>
+      </div>
+    </div>
+    <h2>Team Access Required</h2>
+    <p>Enter the marketing team password to continue</p>
+    <div class="login-field">
+      <input type="password" id="pw-input" placeholder="••••••••••••"
+        onkeydown="if(event.key==='Enter') doLogin()">
+    </div>
+    <button class="btn-login" onclick="doLogin()">Enter Tracker →</button>
+    <div class="login-error" id="login-error">Incorrect password. Try again.</div>
+  </div>
+</div>
+
+<!-- ══════════════ APP ══════════════ -->
+<div id="app">
+
+  <header>
+    <div class="brand">
+      <div class="brand-accent"></div>
+      <div class="brand-text">
+        <h1>Marketing Tracker</h1>
+        <p>Internal Team View · Priority Waste</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="last-sync" id="last-sync">Not synced</span>
+      <button class="sync-btn" id="sync-btn" onclick="loadData()">
+        <svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" id="sync-icon">
+          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+        </svg>
+        Sync
+      </button>
+      <button class="logout-btn" onclick="doLogout()">Log Out</button>
+    </div>
+  </header>
+
+  <div class="stats-row" id="stats-row">
+    <div class="stat-card total"><div class="stat-num" id="s-total">—</div><div class="stat-lbl">Total</div></div>
+    <div class="stat-card pending"><div class="stat-num" id="s-pending">—</div><div class="stat-lbl">Pending</div></div>
+    <div class="stat-card inprog"><div class="stat-num" id="s-inprog">—</div><div class="stat-lbl">In Progress</div></div>
+    <div class="stat-card done"><div class="stat-num" id="s-done">—</div><div class="stat-lbl">Completed</div></div>
+    <div class="stat-card urgent"><div class="stat-num" id="s-urgent">—</div><div class="stat-lbl">Urgent</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search" placeholder="Search title, requester, type..." oninput="renderTable()">
+    </div>
+    <select class="ctrl" id="f-status" onchange="renderTable()">
+      <option value="">All Statuses</option>
+      <option>Pending</option>
+      <option>In Progress</option>
+      <option>Under Review</option>
+      <option>Completed</option>
+    </select>
+    <select class="ctrl" id="f-type" onchange="renderTable()">
+      <option value="">All Types</option>
+      <option>Graphic Design</option>
+      <option>Video Production</option>
+      <option>Print Material</option>
+      <option>Social Media</option>
+      <option>Website</option>
+      <option>App Development</option>
+      <option>Photography</option>
+      <option>Merchandise</option>
+      <option>Event</option>
+      <option>Consultation</option>
+      <option>Other</option>
+    </select>
+    <select class="ctrl" id="f-priority" onchange="renderTable()">
+      <option value="">All Priorities</option>
+      <option>Urgent</option>
+      <option>High</option>
+      <option>Normal</option>
+      <option>Low</option>
+    </select>
+    <button class="btn-new" onclick="openModal(null)">+ New Request</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="main-table">
+      <thead>
+        <tr>
+          <th style="width:20%" onclick="sortBy('title')">Title ↕</th>
+          <th style="width:11%" onclick="sortBy('requester')">Requester ↕</th>
+          <th style="width:9%"  onclick="sortBy('department')">Dept ↕</th>
+          <th style="width:10%" onclick="sortBy('type')">Type ↕</th>
+          <th style="width:9%"  onclick="sortBy('status')">Status ↕</th>
+          <th style="width:8%"  onclick="sortBy('priority')">Priority ↕</th>
+          <th style="width:10%" onclick="sortBy('deadline')">Deadline ↕</th>
+          <th style="width:10%" onclick="sortBy('requested')">Submitted ↕</th>
+          <th style="width:13%">Assigned To</th>
+        </tr>
+      </thead>
+      <tbody id="table-body"></tbody>
+    </table>
+    <div class="empty-state" id="empty-state" style="display:none">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      <div>No requests match your filters.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ MODAL ══════════════ -->
+<div id="modal-overlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modal-title">New Request</h2>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-row">
+      <div>
+        <label>Title *</label>
+        <input type="text" id="m-title" placeholder="Request title">
+      </div>
+      <div>
+        <label>Requester</label>
+        <input type="text" id="m-requester" placeholder="Full name">
+      </div>
+    </div>
+
+    <div class="modal-row">
+      <div>
+        <label>Department</label>
+        <select id="m-dept">
+          <option value="">—</option>
+          <option>Sales</option><option>Operations</option>
+          <option>Human Resources</option><option>Billing</option>
+          <option>Customer Service</option><option>Executive / Leadership</option>
+          <option>Municipal Relations</option><option>Legal</option>
+          <option>IT</option><option>Marketing</option><option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Email</label>
+        <input type="email" id="m-email" placeholder="requester@prioritywaste.com">
+      </div>
+    </div>
+
+    <div class="modal-row">
+      <div>
+        <label>Request Type</label>
+        <select id="m-type">
+          <option>Graphic Design</option><option>Video Production</option>
+          <option>Print Material</option><option>Social Media</option>
+          <option>Website</option><option>App Development</option>
+          <option>Photography</option><option>Merchandise</option>
+          <option>Event</option><option>Consultation</option><option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Status</label>
+        <select id="m-status">
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Under Review</option>
+          <option>Completed</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="modal-row">
+      <div>
+        <label>Priority</label>
+        <select id="m-priority">
+          <option>Normal</option><option>Low</option>
+          <option>High</option><option>Urgent</option>
+        </select>
+      </div>
+      <div>
+        <label>Assigned To</label>
+        <input type="text" id="m-assigned" placeholder="Marketing team member">
+      </div>
+    </div>
+
+    <div class="modal-row">
+      <div>
+        <label>Date Submitted</label>
+        <input type="date" id="m-requested">
+      </div>
+      <div>
+        <label>Deadline</label>
+        <input type="date" id="m-deadline">
+      </div>
+    </div>
+
+    <div class="modal-row">
+      <div>
+        <label>Platform</label>
+        <select id="m-platform">
+          <option value="">—</option>
+          <option>Social Media</option><option>Website</option>
+          <option>Print Material</option><option>Email</option>
+          <option>Internal Communications</option><option>Municipal Bid</option>
+          <option>Event</option><option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Audience</label>
+        <input type="text" id="m-audience" placeholder="e.g. Residents, Employees...">
+      </div>
+    </div>
+
+    <div>
+      <label>Description / Notes</label>
+      <textarea id="m-desc" placeholder="Details, links, or internal notes..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-delete" id="btn-delete" style="display:none" onclick="deleteRequest()">Delete</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" id="btn-save" onclick="saveRequest()">Save Request</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- ══════════════ SCRIPT ══════════════ -->
+<script>
+  // ┌─────────────────────────────────────────────────┐
+  // │  CONFIGURATION — Match these to index.html      │
+  // └─────────────────────────────────────────────────┘
+  const GITHUB_USERNAME = 'YOUR_GITHUB_USERNAME';
+  const GITHUB_REPO     = 'pw-marketing-requests';
+  const GITHUB_TOKEN    = 'YOUR_GITHUB_TOKEN';
+  const DATA_FILE_PATH  = 'data/requests.json';
+  const GITHUB_BRANCH   = 'main';
+  const APP_PASSWORD    = 'PWmarketing';
+
+  const API_BASE = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}`;
+
+  // ── Auth ────────────────────────────────────────────
+  function doLogin() {
+    const val = document.getElementById('pw-input').value;
+    if (val === APP_PASSWORD) {
+      sessionStorage.setItem('pw_auth', '1');
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app').style.display = 'block';
+      loadData();
+    } else {
+      document.getElementById('login-error').style.display = 'block';
+      document.getElementById('pw-input').value = '';
+    }
+  }
+
+  function doLogout() {
+    sessionStorage.removeItem('pw_auth');
+    location.reload();
+  }
+
+  // Auto-restore session
+  if (sessionStorage.getItem('pw_auth') === '1') {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+  }
+
+  // ── GitHub API ──────────────────────────────────────
+  let currentSha = null;
+  let requests = [];
+  let sortCol = 'deadline';
+  let sortDir = 1;
+  let editId = null;
+
+  async function loadData() {
+    const btn = document.getElementById('sync-btn');
+    const icon = document.getElementById('sync-icon');
+    btn.classList.add('spinning');
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(API_BASE + `?ref=${GITHUB_BRANCH}&t=${Date.now()}`, {
+        headers: {
+          'Authorization': `token ${GITHUB_TOKEN}`,
+          'Accept': 'application/vnd.github.v3+json'
+        }
+      });
+
+      if (!res.ok) throw new Error(`GitHub API error: ${res.status}`);
+
+      const file = await res.json();
+      const content = atob(file.content.replace(/\n/g, ''));
+      requests = JSON.parse(content);
+      currentSha = file.sha;
+
+      const now = new Date();
+      document.getElementById('last-sync').textContent =
+        'Synced ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+
+      renderStats();
+      renderTable();
+      showToast('Data synced from GitHub', 'success');
+    } catch (err) {
+      showToast('Sync failed: ' + err.message, 'error');
+    } finally {
+      btn.classList.remove('spinning');
+      btn.disabled = false;
+    }
+  }
+
+  async function pushData(commitMsg) {
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(requests, null, 2))));
+    const res = await fetch(API_BASE, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `token ${GITHUB_TOKEN}`,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: commitMsg,
+        content,
+        sha: currentSha,
+        branch: GITHUB_BRANCH
+      })
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || 'Save failed');
+    }
+
+    const result = await res.json();
+    currentSha = result.content.sha;
+    return result;
+  }
+
+  // ── Render ──────────────────────────────────────────
+  function renderStats() {
+    document.getElementById('s-total').textContent   = requests.length;
+    document.getElementById('s-pending').textContent = requests.filter(r => r.status === 'Pending').length;
+    document.getElementById('s-inprog').textContent  = requests.filter(r => r.status === 'In Progress').length;
+    document.getElementById('s-done').textContent    = requests.filter(r => r.status === 'Completed').length;
+    document.getElementById('s-urgent').textContent  = requests.filter(r => r.priority === 'urgent' || r.priority === 'Urgent').length;
+  }
+
+  function getFiltered() {
+    const q  = document.getElementById('search').value.toLowerCase();
+    const fs = document.getElementById('f-status').value;
+    const ft = document.getElementById('f-type').value;
+    const fp = document.getElementById('f-priority').value;
+
+    return requests.filter(r => {
+      const text = (r.title + r.requester + r.type + r.assigned + r.platform + r.department).toLowerCase();
+      return (!q || text.includes(q))
+        && (!fs || r.status === fs)
+        && (!ft || r.type === ft)
+        && (!fp || r.priority?.toLowerCase() === fp.toLowerCase());
+    }).sort((a, b) => {
+      let av = a[sortCol] || '', bv = b[sortCol] || '';
+      if (sortCol === 'deadline' || sortCol === 'requested') {
+        av = new Date(av) || new Date(0);
+        bv = new Date(bv) || new Date(0);
+        return (av - bv) * sortDir;
+      }
+      return av.toString().localeCompare(bv.toString()) * sortDir;
+    });
+  }
+
+  function renderTable() {
+    const rows = getFiltered();
+    const tbody = document.getElementById('table-body');
+    const empty = document.getElementById('empty-state');
+    if (!rows.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+    empty.style.display = 'none';
+
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    tbody.innerHTML = rows.map(r => {
+      const dl = r.deadline ? new Date(r.deadline) : null;
+      const overdue = dl && dl < today && r.status !== 'Completed';
+      const sc = statusClass(r.status);
+      const pc = priClass(r.priority);
+      const dlStr = dl ? dl.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
+      const rqStr = r.requested ? new Date(r.requested).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '—';
+
+      return `<tr onclick="openModal(${r.id})">
+        <td class="wrap" style="font-weight:500;color:#e0e0e0;font-size:12px">${r.title || '—'}</td>
+        <td style="color:#999">${r.requester || '—'}</td>
+        <td style="color:#666">${r.department || '—'}</td>
+        <td><span class="type-chip">${r.type || '—'}</span></td>
+        <td><span class="badge ${sc}">${r.status || 'Pending'}</span></td>
+        <td><span class="badge ${pc}">${capitalize(r.priority) || 'Normal'}</span></td>
+        <td style="${overdue ? 'color:var(--red)' : 'color:#888'}">${overdue ? '⚠ ' : ''}${dlStr}</td>
+        <td style="color:#555">${rqStr}</td>
+        <td>${r.assigned
+          ? `<span class="av">${initials(r.assigned)}</span><span style="color:#999">${r.assigned}</span>`
+          : '<span style="color:#333">Unassigned</span>'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function sortBy(col) {
+    if (sortCol === col) sortDir *= -1;
+    else { sortCol = col; sortDir = 1; }
+    renderTable();
+  }
+
+  function statusClass(s) {
+    const m = (s || '').toLowerCase().replace(/\s/g, '');
+    if (m.includes('complet')) return 's-completed';
+    if (m.includes('inprog') || m.includes('progress')) return 's-inprogress';
+    if (m.includes('review')) return 's-review';
+    return 's-pending';
+  }
+
+  function priClass(p) {
+    const m = (p || '').toLowerCase();
+    if (m === 'urgent') return 'p-urgent';
+    if (m === 'high')   return 'p-high';
+    if (m === 'low')    return 'p-low';
+    return 'p-normal';
+  }
+
+  function capitalize(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+  function initials(name) {
+    return (name || '?').trim().split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  }
+
+  // ── Modal ───────────────────────────────────────────
+  const today = new Date().toISOString().split('T')[0];
+
+  function openModal(id) {
+    editId = id;
+    const r = id ? requests.find(x => x.id === id) : null;
+    document.getElementById('modal-title').textContent = r ? 'Edit Request' : 'New Request';
+    document.getElementById('btn-delete').style.display = r ? 'block' : 'none';
+
+    const set = (elId, val) => { const el = document.getElementById(elId); if (el) el.value = val || ''; };
+
+    if (r) {
+      set('m-title', r.title); set('m-requester', r.requester);
+      set('m-dept', r.department); set('m-email', r.email);
+      set('m-type', r.type); set('m-status', r.status);
+      set('m-priority', capitalize(r.priority));
+      set('m-assigned', r.assigned); set('m-platform', r.platform);
+      set('m-audience', r.audience); set('m-desc', r.description || r.notes || r.desc || '');
+      set('m-requested', r.requested ? new Date(r.requested).toISOString().split('T')[0] : today);
+      set('m-deadline', r.deadline ? new Date(r.deadline + (r.deadline.includes('-') ? '' : ' 12:00')).toISOString().split('T')[0] : '');
+    } else {
+      ['m-title','m-requester','m-email','m-assigned','m-audience','m-desc'].forEach(id => set(id, ''));
+      set('m-dept', ''); set('m-type', 'Graphic Design'); set('m-status', 'Pending');
+      set('m-priority', 'Normal'); set('m-platform', '');
+      set('m-requested', today); set('m-deadline', '');
+    }
+
+    document.getElementById('modal-overlay').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('show');
+    editId = null;
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+
+  async function saveRequest() {
+    const title = document.getElementById('m-title').value.trim();
+    if (!title) { showToast('Title is required', 'error'); return; }
+
+    const btn = document.getElementById('btn-save');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    const g = id => document.getElementById(id).value;
+
+    const updated = {
+      id: editId || Date.now(),
+      title,
+      requester: g('m-requester'),
+      department: g('m-dept'),
+      email: g('m-email'),
+      type: g('m-type'),
+      status: g('m-status'),
+      priority: g('m-priority').toLowerCase(),
+      assigned: g('m-assigned'),
+      platform: g('m-platform'),
+      audience: g('m-audience'),
+      description: g('m-desc'),
+      requested: g('m-requested'),
+      deadline: g('m-deadline'),
+      updatedAt: new Date().toISOString()
+    };
+
+    if (editId) {
+      const idx = requests.findIndex(r => r.id === editId);
+      if (idx > -1) requests[idx] = { ...requests[idx], ...updated };
+    } else {
+      requests.push(updated);
+    }
+
+    try {
+      await pushData(`${editId ? 'Update' : 'Add'} request: ${title}`);
+      closeModal();
+      renderStats();
+      renderTable();
+      showToast(editId ? 'Request updated' : 'Request added', 'success');
+    } catch (err) {
+      showToast('Save failed: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Save Request';
+    }
+  }
+
+  async function deleteRequest() {
+    if (!editId) return;
+    if (!confirm('Delete this request? This cannot be undone.')) return;
+
+    const title = requests.find(r => r.id === editId)?.title || 'Request';
+    requests = requests.filter(r => r.id !== editId);
+
+    const btn = document.getElementById('btn-save');
+    btn.disabled = true;
+
+    try {
+      await pushData(`Delete request: ${title}`);
+      closeModal();
+      renderStats();
+      renderTable();
+      showToast('Request deleted', 'success');
+    } catch (err) {
+      showToast('Delete failed: ' + err.message, 'error');
+      btn.disabled = false;
+    }
+  }
+
+  // ── Toast ───────────────────────────────────────────
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `show ${type}`;
+    setTimeout(() => { t.className = ''; }, 4000);
+  }
+
+  // ── Init ────────────────────────────────────────────
+  if (sessionStorage.getItem('pw_auth') === '1') loadData();
+</script>
+</body>
+</html>

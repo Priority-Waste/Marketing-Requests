@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priority Waste — Marketing Request</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #FFC20E;
+    --black: #000000;
+    --dark-gray: #333333;
+    --mid-gray: #555555;
+    --light-gray: #F4F4F4;
+    --white: #FFFFFF;
+    --yellow-dim: rgba(255,194,14,0.10);
+    --yellow-border: rgba(255,194,14,0.35);
+    --red: #E74C3C;
+    --green: #2ECC71;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--black);
+    border-bottom: 3px solid var(--yellow);
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-accent {
+    width: 5px;
+    height: 44px;
+    background: var(--yellow);
+  }
+
+  .brand-text h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .brand-text p {
+    font-size: 11px;
+    color: #888;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .header-tag {
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    padding: 5px 14px;
+    border-radius: 2px;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    height: 3px;
+    background: #1a1a1a;
+  }
+
+  .progress-fill {
+    height: 3px;
+    background: var(--yellow);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  /* ── PAGE LAYOUT ── */
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .page-intro {
+    margin-bottom: 40px;
+  }
+
+  .page-intro h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--white);
+  }
+
+  .page-intro h2 span {
+    color: var(--yellow);
+  }
+
+  .page-intro p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* ── SECTION ── */
+  .form-section {
+    margin-bottom: 40px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    background: var(--yellow);
+    color: var(--black);
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .section-head h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: #222;
+  }
+
+  /* ── FIELDS ── */
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .field-row.single {
+    grid-template-columns: 1fr;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+  }
+
+  label .req { color: var(--yellow); margin-left: 2px; }
+
+  input, select, textarea {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 11px 14px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #444;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(255,194,14,0.12);
+  }
+
+  select option { background: #111; }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+  }
+
+  /* ── TYPE GRID ── */
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+
+  .type-btn {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 14px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .type-btn:hover {
+    border-color: var(--yellow-border);
+    background: var(--yellow-dim);
+  }
+
+  .type-btn.active {
+    border-color: var(--yellow);
+    background: var(--yellow-dim);
+    box-shadow: 0 0 0 1px var(--yellow);
+  }
+
+  .type-icon { font-size: 20px; display: block; margin-bottom: 6px; }
+  .type-name {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
+  }
+  .type-btn.active .type-name { color: var(--yellow); }
+
+  /* ── PRIORITY ── */
+  .priority-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .pri-btn {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .pri-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin: 0 auto 6px;
+  }
+
+  .pri-btn[data-p="low"] .pri-dot { background: #2ECC71; }
+  .pri-btn[data-p="normal"] .pri-dot { background: #3498DB; }
+  .pri-btn[data-p="high"] .pri-dot { background: #E67E22; }
+  .pri-btn[data-p="urgent"] .pri-dot { background: #E74C3C; }
+
+  .pri-name {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+  }
+
+  .pri-btn[data-p="low"].active { border-color: #2ECC71; background: rgba(46,204,113,0.08); box-shadow: 0 0 0 1px #2ECC71; }
+  .pri-btn[data-p="normal"].active { border-color: #3498DB; background: rgba(52,152,219,0.08); box-shadow: 0 0 0 1px #3498DB; }
+  .pri-btn[data-p="high"].active { border-color: #E67E22; background: rgba(230,126,34,0.08); box-shadow: 0 0 0 1px #E67E22; }
+  .pri-btn[data-p="urgent"].active { border-color: #E74C3C; background: rgba(231,76,60,0.08); box-shadow: 0 0 0 1px #E74C3C; }
+
+  .pri-btn.active .pri-name { color: var(--white); }
+
+  .other-field { display: none; margin-top: 12px; }
+  .other-field.show { display: block; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: #1a1a1a;
+    margin: 8px 0 24px;
+  }
+
+  /* ── SUBMIT ── */
+  .submit-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 24px;
+    border-top: 1px solid #1a1a1a;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .submit-note {
+    font-size: 12px;
+    color: #555;
+  }
+
+  .submit-note span { color: var(--yellow); }
+
+  .btn-submit {
+    background: var(--yellow);
+    color: var(--black);
+    border: none;
+    border-radius: 4px;
+    padding: 13px 36px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 17px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+
+  .btn-submit:hover { opacity: 0.9; }
+  .btn-submit:active { transform: scale(0.98); }
+  .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── SUCCESS ── */
+  #success-screen {
+    display: none;
+    text-align: center;
+    padding: 80px 24px;
+  }
+
+  .success-icon {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    border: 3px solid var(--yellow);
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-icon svg {
+    width: 32px; height: 32px;
+    stroke: var(--yellow);
+    stroke-width: 2.5;
+    fill: none;
+  }
+
+  #success-screen h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 0.08em;
+    color: var(--yellow);
+    margin-bottom: 12px;
+  }
+
+  #success-screen p {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  #confirm-detail {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 20px auto;
+    max-width: 480px;
+    text-align: left;
+    font-size: 13px;
+    color: #aaa;
+    line-height: 1.8;
+  }
+
+  .btn-new {
+    background: transparent;
+    border: 1.5px solid var(--yellow);
+    color: var(--yellow);
+    border-radius: 4px;
+    padding: 11px 28px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.15s;
+  }
+  .btn-new:hover { background: var(--yellow-dim); }
+
+  /* ── STATUS TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: 12px 20px;
+    font-size: 13px;
+    color: var(--white);
+    display: none;
+    z-index: 9999;
+    max-width: 320px;
+  }
+  #toast.show { display: block; }
+  #toast.success { border-color: var(--yellow); }
+  #toast.error { border-color: var(--red); }
+
+  @media (max-width: 600px) {
+    header { padding: 14px 16px; }
+    main { padding: 32px 16px 60px; }
+    .field-row { grid-template-columns: 1fr; }
+    .priority-row { grid-template-columns: 1fr 1fr; }
+    .page-intro h2 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="brand">
+    <div class="brand-accent"></div>
+    <div class="brand-text">
+      <h1>Priority Waste</h1>
+      <p>Marketing Request Portal</p>
+    </div>
+  </div>
+  <div class="header-tag">Submit a Request</div>
+</header>
+<div class="progress-wrap">
+  <div class="progress-fill" id="progress"></div>
+</div>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main>
+
+  <!-- FORM -->
+  <div id="form-screen">
+    <div class="page-intro">
+      <h2>Submit a <span>Marketing</span> Request</h2>
+      <p>Use this form to submit requests to the Priority Waste marketing team. Fill out all required fields and we'll get back to you with a timeline.</p>
+    </div>
+
+    <!-- SECTION 1 — Your Info -->
+    <div class="form-section">
+      <div class="section-head">
+        <div class="section-num">1</div>
+        <h3>Your Information</h3>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="f-name" placeholder="First Last" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Department <span class="req">*</span></label>
+          <select id="f-dept" onchange="updateProgress()">
+            <option value="">Select department...</option>
+            <option>Sales</option>
+            <option>Operations</option>
+            <option>Human Resources</option>
+            <option>Billing</option>
+            <option>Customer Service</option>
+            <option>Executive / Leadership</option>
+            <option>Municipal Relations</option>
+            <option>Legal</option>
+            <option>IT</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" id="f-email" placeholder="you@prioritywaste.com" oninput="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Phone (optional)</label>
+          <input type="tel" id="f-phone" placeholder="(586) 555-0100">
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 — Request Details -->
+    <div class="form-section">
+      <div class="section-head">
+        <div class="section-num">2</div>
+        <h3>Request Details</h3>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="field-row single">
+        <div class="field">
+          <label>Request Title <span class="req">*</span></label>
+          <input type="text" id="f-title" placeholder="Brief title for this request" oninput="updateProgress()">
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:16px">
+        <label>Request Type <span class="req">*</span></label>
+        <div class="type-grid" id="type-grid">
+          <div class="type-btn" data-type="Video Production" onclick="selectType(this)">
+            <span class="type-icon">🎬</span>
+            <span class="type-name">Video</span>
+          </div>
+          <div class="type-btn" data-type="Graphic Design" onclick="selectType(this)">
+            <span class="type-icon">🎨</span>
+            <span class="type-name">Graphics</span>
+          </div>
+          <div class="type-btn" data-type="Print Material" onclick="selectType(this)">
+            <span class="type-icon">🖨️</span>
+            <span class="type-name">Print</span>
+          </div>
+          <div class="type-btn" data-type="Social Media" onclick="selectType(this)">
+            <span class="type-icon">📱</span>
+            <span class="type-name">Social Media</span>
+          </div>
+          <div class="type-btn" data-type="Website" onclick="selectType(this)">
+            <span class="type-icon">🌐</span>
+            <span class="type-name">Website</span>
+          </div>
+          <div class="type-btn" data-type="App Development" onclick="selectType(this)">
+            <span class="type-icon">⚙️</span>
+            <span class="type-name">App / Dev</span>
+          </div>
+          <div class="type-btn" data-type="Photography" onclick="selectType(this)">
+            <span class="type-icon">📷</span>
+            <span class="type-name">Photography</span>
+          </div>
+          <div class="type-btn" data-type="Merchandise" onclick="selectType(this)">
+            <span class="type-icon">🛍️</span>
+            <span class="type-name">Merchandise</span>
+          </div>
+          <div class="type-btn" data-type="Event" onclick="selectType(this)">
+            <span class="type-icon">📅</span>
+            <span class="type-name">Event</span>
+          </div>
+          <div class="type-btn" data-type="Consultation" onclick="selectType(this)">
+            <span class="type-icon">💡</span>
+            <span class="type-name">Consultation</span>
+          </div>
+          <div class="type-btn" data-type="Other" onclick="selectType(this)">
+            <span class="type-icon">📋</span>
+            <span class="type-name">Other</span>
+          </div>
+        </div>
+        <div class="other-field" id="other-field">
+          <input type="text" id="f-other-type" placeholder="Please describe the request type...">
+        </div>
+      </div>
+
+      <div class="field-row single">
+        <div class="field">
+          <label>Details & Description <span class="req">*</span></label>
+          <textarea id="f-desc" placeholder="Describe what you need in detail. Include context, goals, references, file links, and any specific requirements." oninput="updateProgress()"></textarea>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Intended Audience</label>
+          <input type="text" id="f-audience" placeholder="e.g. Residents, Employees, Customers...">
+        </div>
+        <div class="field">
+          <label>Platform / Intended Use</label>
+          <select id="f-platform">
+            <option value="">Select platform...</option>
+            <option>Social Media</option>
+            <option>Website</option>
+            <option>Print Material</option>
+            <option>Email</option>
+            <option>Internal Communications</option>
+            <option>Municipal Bid</option>
+            <option>Event</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 — Timeline -->
+    <div class="form-section">
+      <div class="section-head">
+        <div class="section-num">3</div>
+        <h3>Timeline & Priority</h3>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Date Needed By <span class="req">*</span></label>
+          <input type="date" id="f-deadline" onchange="updateProgress()">
+        </div>
+        <div class="field">
+          <label>Date Submitted</label>
+          <input type="date" id="f-requested" readonly style="opacity:0.4;cursor:not-allowed">
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:16px">
+        <label>Priority Level <span class="req">*</span></label>
+        <div class="priority-row">
+          <div class="pri-btn" data-p="low" onclick="selectPriority(this)">
+            <div class="pri-dot"></div>
+            <div class="pri-name">Low</div>
+          </div>
+          <div class="pri-btn" data-p="normal" onclick="selectPriority(this)">
+            <div class="pri-dot"></div>
+            <div class="pri-name">Normal</div>
+          </div>
+          <div class="pri-btn" data-p="high" onclick="selectPriority(this)">
+            <div class="pri-dot"></div>
+            <div class="pri-name">High</div>
+          </div>
+          <div class="pri-btn" data-p="urgent" onclick="selectPriority(this)">
+            <div class="pri-dot"></div>
+            <div class="pri-name">Urgent</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-row single">
+        <div class="field">
+          <label>Additional Notes</label>
+          <textarea id="f-notes" placeholder="Any extra context, links, file references, or instructions..." style="min-height:80px"></textarea>
+        </div>
+      </div>
+
+      <div class="submit-bar">
+        <span class="submit-note">Fields marked <span>*</span> are required</span>
+        <button class="btn-submit" id="submit-btn" onclick="submitForm()">Submit Request →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success-screen">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>Request Submitted!</h2>
+    <p>Your request has been sent to the Priority Waste marketing team.<br>You'll hear back with a timeline shortly.</p>
+    <div id="confirm-detail"></div>
+    <button class="btn-new" onclick="resetForm()">Submit Another Request</button>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ═══════════ CONFIG — CHANGE THESE ═══════════ -->
+<script>
+  // ┌─────────────────────────────────────────────────┐
+  // │  CONFIGURATION — Update before deploying        │
+  // │  1. Set GITHUB_USERNAME to your GitHub username │
+  // │  2. Set GITHUB_REPO to your repo name           │
+  // │  3. Set GITHUB_TOKEN to your Personal Access    │
+  // │     Token (repo scope required)                 │
+  // └─────────────────────────────────────────────────┘
+  const GITHUB_USERNAME = 'YOUR_GITHUB_USERNAME';
+  const GITHUB_REPO     = 'pw-marketing-requests';
+  const GITHUB_TOKEN    = 'YOUR_GITHUB_TOKEN';
+  const DATA_FILE_PATH  = 'data/requests.json';
+  const GITHUB_BRANCH   = 'main';
+
+  // ── GitHub API helpers ──────────────────────────
+  const API_BASE = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${DATA_FILE_PATH}`;
+
+  async function getRequests() {
+    const res = await fetch(API_BASE + `?ref=${GITHUB_BRANCH}`, {
+      headers: {
+        'Authorization': `token ${GITHUB_TOKEN}`,
+        'Accept': 'application/vnd.github.v3+json'
+      }
+    });
+    if (!res.ok) throw new Error('Failed to fetch data');
+    const file = await res.json();
+    const content = atob(file.content.replace(/\n/g, ''));
+    return { data: JSON.parse(content), sha: file.sha };
+  }
+
+  async function saveRequests(requests, sha) {
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(requests, null, 2))));
+    const res = await fetch(API_BASE, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `token ${GITHUB_TOKEN}`,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: `New marketing request: ${requests[requests.length - 1]?.title || 'Untitled'}`,
+        content,
+        sha,
+        branch: GITHUB_BRANCH
+      })
+    });
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || 'Failed to save');
+    }
+    return res.json();
+  }
+
+  // ── State ───────────────────────────────────────
+  let selectedType = '';
+  let selectedPriority = '';
+
+  // Set today's date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-requested').value = today;
+
+  function selectType(el) {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedType = el.dataset.type;
+    document.getElementById('other-field').classList.toggle('show', selectedType === 'Other');
+    updateProgress();
+  }
+
+  function selectPriority(el) {
+    document.querySelectorAll('.pri-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedPriority = el.dataset.p;
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const fields = ['f-name', 'f-dept', 'f-email', 'f-title', 'f-desc', 'f-deadline'];
+    let filled = fields.filter(id => {
+      const el = document.getElementById(id);
+      return el && el.value.trim() !== '';
+    }).length;
+    if (selectedType) filled++;
+    if (selectedPriority) filled++;
+    const pct = Math.round((filled / (fields.length + 2)) * 100);
+    document.getElementById('progress').style.width = pct + '%';
+  }
+
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `show ${type}`;
+    setTimeout(() => { t.className = ''; }, 4000);
+  }
+
+  async function submitForm() {
+    const name     = document.getElementById('f-name').value.trim();
+    const dept     = document.getElementById('f-dept').value;
+    const email    = document.getElementById('f-email').value.trim();
+    const title    = document.getElementById('f-title').value.trim();
+    const desc     = document.getElementById('f-desc').value.trim();
+    const deadline = document.getElementById('f-deadline').value;
+
+    if (!name || !dept || !email || !title || !desc || !deadline || !selectedType || !selectedPriority) {
+      const missing = [];
+      if (!name) missing.push('Name');
+      if (!dept) missing.push('Department');
+      if (!email) missing.push('Email');
+      if (!title) missing.push('Title');
+      if (!desc) missing.push('Description');
+      if (!deadline) missing.push('Deadline');
+      if (!selectedType) missing.push('Request Type');
+      if (!selectedPriority) missing.push('Priority');
+      showToast('Missing: ' + missing.join(', '), 'error');
+      return;
+    }
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    const newRequest = {
+      id: Date.now(),
+      title,
+      requester: name,
+      department: dept,
+      email,
+      phone: document.getElementById('f-phone').value.trim(),
+      type: selectedType,
+      otherType: selectedType === 'Other' ? document.getElementById('f-other-type').value.trim() : '',
+      description: desc,
+      audience: document.getElementById('f-audience').value.trim(),
+      platform: document.getElementById('f-platform').value,
+      priority: selectedPriority,
+      status: 'Pending',
+      deadline: deadline,
+      requested: today,
+      assigned: '',
+      notes: document.getElementById('f-notes').value.trim(),
+      submittedAt: new Date().toISOString()
+    };
+
+    try {
+      const { data, sha } = await getRequests();
+      data.push(newRequest);
+      await saveRequests(data, sha);
+
+      // Show success
+      document.getElementById('form-screen').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+      document.getElementById('progress').style.width = '100%';
+      document.getElementById('confirm-detail').innerHTML = `
+        <strong style="color:#fff">${title}</strong><br>
+        Submitted by ${name} · ${dept}<br>
+        Type: ${selectedType} &nbsp;|&nbsp; Priority: ${selectedPriority.toUpperCase()}<br>
+        Deadline: ${new Date(deadline + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+      `;
+    } catch (err) {
+      showToast('Error saving request: ' + err.message, 'error');
+      btn.disabled = false;
+      btn.textContent = 'Submit Request →';
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('form-screen').querySelectorAll('input:not([readonly]), textarea').forEach(el => el.value = '');
+    document.getElementById('f-dept').value = '';
+    document.getElementById('f-platform').value = '';
+    document.querySelectorAll('.type-btn, .pri-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('other-field').classList.remove('show');
+    selectedType = '';
+    selectedPriority = '';
+    document.getElementById('f-requested').value = today;
+    document.getElementById('submit-btn').disabled = false;
+    document.getElementById('submit-btn').textContent = 'Submit Request →';
+    document.getElementById('form-screen').style.display = 'block';
+    document.getElementById('success-screen').style.display = 'none';
+    updateProgress();
+  }
+</script>
+</body>
+</html>
